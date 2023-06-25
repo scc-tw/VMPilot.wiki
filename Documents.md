@@ -2,25 +2,31 @@
 
 > Refer to: `common/include/opcode_enum.hpp`
 
-1. Each RealOpcode is associated with a unique SHA1 hash.
-2. The SHA1 hash is calculated based on the opcode and the key.
-3. If the key is known, the SHA1 hash can be reproduced for any given opcode.
-4. By sorting the list of (SHA1, RealOpcode) pairs, we ensure that the array index represents the OI.
-5. The start number is derived from the first element's SHA1 hash, specifically its last byte.
-6. As the array index increases, the OID is determined by adding the array index to the start number.
-7. Therefore, if the key is known and consistent, the relationship between RealOpcode and OID can be calculated by reproducing the SHA1 hash for a given opcode and following the indexing and offset logic described above.
+Let RealOpcode be denoted as $\mathbb{O}$, the key as $K$, and the one-way hash function as $H$, where $H(O, K)$ represents the SHA1 hash of RealOpcode $\mathbb{o}$ with key $K$.
 
-In summary, the proof relies on the fact that the SHA1 hash is deterministic and consistent when calculated with the same key. By using this property, along with the indexing and offset calculations, the relationship between RealOpcode and OID can be established iff the key is known.
+We make the following claims:
 
-Let RealOp is $\mathbb{o}$, the key is $k$, and the one way hash function $f = SHA1(\mathbb{o}, k)$
+1. **Claim**: Each RealOpcode is associated with a unique SHA1 hash.
+Proof: This claim is supported by the properties of the SHA1 hashing algorithm, which produces unique hash values for different inputs.
 
-$f$: $\mathbb{O} \rightarrow \mathbb{I}$, $\forall \mathbb{o} \in \mathbb{O}$
+2. **Claim**: The SHA1 hash is calculated based on the opcode and the key.
+Proof: This claim is based on the definition of the hash function $H$, which takes both the RealOpcode $\mathbb{O}$ and the key $K$ as inputs.
 
-Even though the set of OID $\mathbb{I}$ is equivalent to the OI(opcode index) in the array.
+3. **Claim**: If the key is known, the SHA1 hash can be reproduced for any given opcode.
+Proof: This claim follows directly from the definition of the hash function $H$. Given the same RealOpcode $\mathbb{O}$ and key $K$, the hash function will always produce the same output.
 
-We never know how OI maps to $\mathbb{O}$ if we don't have the key $k$.
+4. **Claim**: By sorting the list of (SHA1, RealOpcode) pairs, we ensure that the array index represents the OI (Opcode Index).
+Proof: This claim assumes that the list of (SHA1, RealOpcode) pairs is sorted in ascending order based on the SHA1 values. When sorted in this manner, the index of each pair in the list corresponds to the OI.
 
-On the other hand, the RealOp set $\mathbb{O}$ is public, so if we have the key $k$.
-It is easily to calculate the OID set $\mathbb{I}$.
+5. **Claim**: The start number is derived from the last byte of the SHA1 hash of the first element in the list.
+Proof: This claim assumes that the SHA1 hash values are represented as byte arrays. Taking the last byte of the first element's SHA1 hash provides the start number for the OID calculation.
 
-Hence, we could calculate from OID to RealOp iff we have the key.
+6. **Claim**: As the array index increases, the OID is determined by adding the array index to the start number.
+Proof: This claim implies that the OID is calculated by incrementally adding the array index to the start number obtained in **claim 5**. This calculation is based on the assumption that the array index represents the OI.
+
+Therefore, we conclude:
+
+7. Conclusion: If the key is known and consistent, the relationship between RealOpcode and OID can be calculated by reproducing the SHA1 hash for a given opcode, following the indexing and offset logic described in **claims 4, 5**, and **6**.
+Proof: This conclusion follows from claims 1, 2, 3, 4, 5, and 6. When the key is known and consistent, the SHA1 hash can be reproduced for any given RealOpcode. By applying the indexing and offset logic described in claims 4, 5, and 6, the relationship between RealOpcode and OID can be determined.
+
+In summary, the proof relies on the determinism and consistency of the SHA1 hash function when calculated with the same key. By utilizing this property, along with the indexing and offset calculations, the relationship between RealOpcode and OID can be established if and only if the key is known.
