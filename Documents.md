@@ -20,7 +20,7 @@ Even though the set of OID $\mathbb{I}$ is equivalent to the OI(opcode index) in
 
 We never know how OI maps to $\mathbb{O}$ if we don't have the key $k$.
 
-On the other hand, the RealOp set $\mathbb{o}$ is public, so if we have the key $k$.
+On the other hand, the RealOp set $\mathbb{O}$ is public, so if we have the key $k$.
 It is easily to calculate the OID set $\mathbb{I}$.
 
 Hence, we could calculate from OID to RealOp iff we have the key.
