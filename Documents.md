@@ -13,7 +13,7 @@ We make the following claims:
 > Proof: This claim is based on the definition of the hash function $H$, which takes both the RealOpcode $\mathbb{O}$ and the key $K$ as inputs.
 
 3. **Claim**: If the key is known, the SHA1 hash can be reproduced for any given opcode.
-Proof: This claim follows directly from the definition of the hash function $H$. Given the same RealOpcode $\mathbb{O}$ and key $K$, the hash function will always produce the same output.
+> Proof: This claim follows directly from the definition of the hash function $H$. Given the same RealOpcode $\mathbb{O}$ and key $K$, the hash function will always produce the same output.
 
 4. **Claim**: By sorting the list of (SHA1, RealOpcode) pairs, we ensure that the array index represents the OI (Opcode Index).
 > Proof: This claim assumes that the list of (SHA1, RealOpcode) pairs is sorted in ascending order based on the SHA1 values. When sorted in this manner, the index of each pair in the list corresponds to the OI.
