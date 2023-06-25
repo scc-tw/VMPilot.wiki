@@ -1,1 +1,1 @@
-# The Proof of the real opcode and the OID is not invertible
+# The proof of the real opcode and the OID is not invertible
