@@ -1,4 +1,4 @@
-# The proof of calculating from OID to RealOp iff we have the key
+# The proof to calculate from OID to RealOp if and only if we have the key.
 
 > Refer to: `common/include/opcode_enum.hpp`
 
