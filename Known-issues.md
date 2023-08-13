@@ -23,7 +23,9 @@ Undefined symbols for architecture arm64:
       __ZN10LogMessage5FlushEv in libpog_re2.a(nfa.cc.o)
 ```
 
-## ```
+## Linking error on aarch64-apple-darwin22-g++-13
+
+```
 [13/16] Linking CXX executable bin/runtime
 FAILED: bin/runtime
 : && /opt/homebrew/bin/aarch64-apple-darwin22-g++-13 -Wall -Wextra -Werror -pedantic -g -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX13.3.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names  runtime/CMakeFiles/runtime.dir/src/decoder.cpp.o runtime/CMakeFiles/runtime.dir/main.cpp.o -o bin/runtime  common/libopcode_table.a  common/crypto/src/libcrypto.a  _deps/botan-src/libbotan-3.a  _deps/blake3-build/libblake3.a && :
