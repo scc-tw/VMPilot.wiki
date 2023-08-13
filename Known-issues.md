@@ -45,3 +45,4 @@ Undefined symbols for architecture arm64:
       __ZN5Botan3fmtIJNSt3__117basic_string_viewIcNS1_11char_traitsIcEEEEiEEENS1_12basic_stringIcS4_NS1_9allocatorIcEEEES5_DpRKT_ in libbotan-3.a(utils_exceptn.o)
       ...
 ```
+It does't have any solution now, Pulling Request is welcome.
